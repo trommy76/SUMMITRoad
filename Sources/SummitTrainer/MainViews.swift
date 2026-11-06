@@ -204,7 +204,7 @@ struct QuestionnaireView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Build Your Plan").font(.title.bold())
-            Text("Like TrainerRoad's Plan Builder, these answers decide your phases (Base, Build, Specialty), weekly volume and how fast the workouts progress.")
+            Text("These answers decide your phases (Base, Build, Specialty), weekly volume and how fast the workouts progress.")
                 .foregroundColor(.gray).font(.callout)
             Form {
                 HStack {
@@ -505,6 +505,7 @@ struct RideReportView: View {
                     }
                 }
 
+                #if os(macOS)
                 Card {
                     HStack {
                         VStack(alignment: .leading) {
@@ -550,6 +551,21 @@ struct RideReportView: View {
                         #endif
                     }
                 }
+                #endif
+
+                #if os(iOS)
+                Card {
+                    HStack {
+                        VStack(alignment: .leading) {
+                            Text("Export").font(.headline)
+                            Text("Share this ride's .FIT file with any training site or app.").font(.callout).foregroundColor(.gray)
+                        }
+                        Spacer()
+                        ShareLink(item: store.fitURL(for: r)) { Label("Share .FIT", systemImage: "square.and.arrow.up") }
+                    }
+                }
+                #endif
+
             }
             .padding(24)
         }
@@ -743,7 +759,7 @@ struct DevicesView: View {
                     }
                 }
 
-                Text("Elite Suito: wake it by pedalling, close Zwift/Elite apps and any other app connected to it (a trainer accepts one controller), then scan. It appears as “SUITO”. Any FTMS trainer (Wahoo, Tacx, Saris, JetBlack, etc.) works the same way; power-only devices work without ERG.")
+                Text("Smart trainer: wake it by pedalling, close any other app connected to it (a trainer accepts one controller), then scan. It appears under its own name. Any Bluetooth FTMS smart trainer works; power-only devices work without ERG.")
                     .font(.callout).foregroundColor(.gray)
             }
             .padding(24)

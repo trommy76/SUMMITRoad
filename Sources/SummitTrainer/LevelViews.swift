@@ -251,7 +251,7 @@ struct LevelsView: View {
                             }
                         }
                     }
-                    Text("Levels are measured against your current FTP of \(Int(ftp)) W. Each zone uses the best average power you held for its reference time (\(LevelZone.allCases.map { "\($0.rawValue) \($0.durationText)" }.joined(separator: ", "))), so a zone only moves when a ride includes an effort that long. These are SummitRoad's own estimates, not TrainerRoad's progression levels.")
+                    Text("Levels are measured against your current FTP of \(Int(ftp)) W. Each zone uses the best average power you held for its reference time (\(LevelZone.allCases.map { "\($0.rawValue) \($0.durationText)" }.joined(separator: ", "))), so a zone only moves when a ride includes an effort that long. These are SummitRoad's own estimates, a guide to your progress rather than an official rating.")
                         .font(.caption).foregroundColor(.gray)
                 } else {
                     Text("Set your FTP first (take an FTP test, or enter it in Settings) so levels can be worked out.")

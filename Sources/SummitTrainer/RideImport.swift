@@ -1,8 +1,8 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Brings rides recorded elsewhere (a bike computer, Zwift, Strava's export) into the history.
-/// Reads .fit and .tcx files, either as they are or gzipped (Strava's bulk export is .fit.gz).
+/// Brings rides recorded elsewhere (a bike computer, another app, a bulk export) into the history.
+/// Reads .fit and .tcx files, either as they are or gzipped (bulk exports are often .fit.gz).
 enum RideImportError: Error, LocalizedError {
     case unreadable, unsupported, noPoints, noPower, tooLong
     var errorDescription: String? {

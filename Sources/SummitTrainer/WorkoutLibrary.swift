@@ -1,7 +1,7 @@
 import Foundation
 
 /// Builds structured workouts. Levels 1-8 progress in difficulty (based on the
-/// Base -> Build -> Specialty approach in TrainerRoad's "How to Increase FTP" guide).
+/// Base -> Build -> Specialty approach to raising FTP).
 enum WorkoutLibrary {
 
     // MARK: Building blocks

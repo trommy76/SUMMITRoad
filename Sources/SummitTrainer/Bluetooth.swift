@@ -35,7 +35,7 @@ struct LiveReading {
     var speed: Double?        // km/h
 }
 
-/// Handles Bluetooth LE: FTMS smart trainers (Elite Suito, Wahoo KICKR, Tacx, Saris, JetBlack...),
+/// Handles Bluetooth LE: FTMS smart trainers,
 /// Cycling Power devices, and Heart Rate monitors. Includes a demo simulator.
 final class BLEManager: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeripheralDelegate {
     @Published var bluetoothState: CBManagerState = .unknown

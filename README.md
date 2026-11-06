@@ -82,14 +82,14 @@ Or open `Package.swift` in Xcode and press Run. If running from Xcode, Bluetooth
 
 ## First ride
 
-1. **Devices** > Scan. Elite Suito shows as "SUITO" (pedal to wake it; close Zwift/Elite apps first). Click **Use as Trainer**. Pair a Bluetooth HR strap with **Use as HR Monitor**. No hardware? Turn on **Demo mode**.
+1. **Devices** > Scan. Your smart trainer shows under its own name (pedal to wake it; close any other app connected to it first). Click **Use as Trainer**. Pair a Bluetooth HR strap with **Use as HR Monitor**. No hardware? Turn on **Demo mode**.
 2. **FTP Test** > Ramp Test (about 20 min) or 20-Minute Test. FTP = 75% of best 1-min power (ramp) or 95% of the 20-min average. Click **Use This FTP** in the report.
-3. **Training Plan** > Build Plan. Questions: goal, experience, hours/week, available days, longest ride, plan length, recovery/stress. You get an 8/10/12-week Base > Build > Specialty plan with a recovery week every 4th week and FTP retests at block starts and the final week (per the TrainerRoad article: assess every 4-6 weeks).
+3. **Training Plan** > Build Plan. Questions: goal, experience, hours/week, available days, longest ride, plan length, recovery/stress. You get an 8/10/12-week Base > Build > Specialty plan with a recovery week every 4th week and FTP retests at block starts and the final week (assessing every 4-6 weeks).
 4. **Today** > Start Workout.
 
 ## Trainer support
 
-- **FTMS smart trainers** (Elite Suito, Wahoo KICKR/Core, Tacx, Saris, JetBlack, most others): ERG target power, free-ride resistance.
+- **FTMS smart trainers** (most current smart trainers): ERG target power, free-ride resistance.
 - **Cycling Power devices** (power meters, basic power-only trainers): live power and cadence, no ERG. Match the targets manually.
 - **Heart-rate**: any standard BLE HR strap/armband.
 
@@ -105,7 +105,7 @@ The **Workouts** tab has ad-hoc sessions that are scaled to your FTP and don't t
 
 ## Athlete levels
 
-The **Levels** tab scores you from 0 to 10 in six zones: Endurance, Tempo, Sweet Spot, Threshold, VO2Max and Anaerobic. Each zone is judged on the best average power you have held for a time that represents it (90 min, 45 min, 30 min, 20 min, 5 min and 1 min), as a fraction of your current FTP, over the last 90 days. A zone only moves when a ride includes an effort that long, and the tab shows your best watts for each plus the change over 30 days. These are SummitRoad's own estimates, not TrainerRoad's progression levels.
+The **Levels** tab scores you from 0 to 10 in six zones: Endurance, Tempo, Sweet Spot, Threshold, VO2Max and Anaerobic. Each zone is judged on the best average power you have held for a time that represents it (90 min, 45 min, 30 min, 20 min, 5 min and 1 min), as a fraction of your current FTP, over the last 90 days. A zone only moves when a ride includes an effort that long, and the tab shows your best watts for each plus the change over 30 days. These are SummitRoad's own estimates, a guide to your progress rather than an official rating.
 
 After each ride the report shows an **Athlete Levels image**: your bars, what that ride added (in green), and the ride's power and heart rate along the bottom, over a darkened photo. The photo is picked from the ones in `Resources/Backgrounds`, the same one every time for a given ride. To use your own, put .jpg or .png files in `~/Library/Application Support/SummitTrainer/backgrounds/`; if that folder has any, they are used instead. Strava and Garmin can't take a picture on upload, so the image stays on your Mac (save or share it by hand).
 
@@ -147,7 +147,7 @@ To link the app to your home server without typing, open the server website > Se
 
 ## Importing rides
 
-On the Rides tab, **Import rides…** brings in rides recorded elsewhere (a bike computer, Zwift, Strava's export). It reads `.fit`, `.tcx` and gzipped files such as `.fit.gz`. Rides with power count towards your athlete levels and training load but have no workout score. Rides without a power meter are imported with power estimated from speed (or GPS position), elevation and your rider weight in Settings. That estimate ignores wind and drafting, so it is rough: those rides are marked as estimated and stay out of your levels unless you turn on *Count rides with estimated power* in Settings. Rides already in your history are skipped, and imported rides are not uploaded to Strava.
+On the Rides tab, **Import rides…** brings in rides recorded elsewhere (a bike computer, another app, a bulk export). It reads `.fit`, `.tcx` and gzipped files such as `.fit.gz`. Rides with power count towards your athlete levels and training load but have no workout score. Rides without a power meter are imported with power estimated from speed (or GPS position), elevation and your rider weight in Settings. That estimate ignores wind and drafting, so it is rough: those rides are marked as estimated and stay out of your levels unless you turn on *Count rides with estimated power* in Settings. Rides already in your history are skipped, and imported rides are not uploaded to Strava.
 
 ## Postponing a workout
 

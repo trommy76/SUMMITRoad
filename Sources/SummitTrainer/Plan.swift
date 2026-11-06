@@ -1,6 +1,6 @@
 import Foundation
 
-// MARK: - Questionnaire (modelled on TrainerRoad's Plan Builder questions)
+// MARK: - Questionnaire
 
 enum Goal: String, Codable, CaseIterable, Identifiable {
     case raiseFTP, timeTrial, roadRace, century, general
