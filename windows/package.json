@@ -27,6 +27,13 @@
           "*.jpg",
           "*.png"
         ]
+      },
+      {
+        "from": "../Resources/Routes",
+        "to": "Routes",
+        "filter": [
+          "*.gpx"
+        ]
       }
     ],
     "directories": {

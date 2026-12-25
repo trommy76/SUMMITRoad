@@ -6,12 +6,14 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as strava from './strava.js';
 import { installUpdate, checkForUpdate } from './updater.js';
+import { addBuiltInRoutes } from './builtin-routes.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const src = path.resolve(here, '..');
 const version = app.isPackaged ? app.getVersion() : readFileSync(path.join(here, '../../../VERSION'), 'utf8').trim();
 const dataDir = process.env.SUMMITROAD_DATA_DIR || path.join(app.getPath('appData'), 'SummitTrainer');
 const backgrounds = app.isPackaged ? path.join(process.resourcesPath, 'Backgrounds') : path.join(here, '../../../Resources/Backgrounds');
+const builtInRoutes = app.isPackaged ? path.join(process.resourcesPath, 'Routes') : path.join(here, '../../../Resources/Routes');
 // A separate data folder also gets its own browser profile, so test runs don't disturb a running copy.
 if (process.env.SUMMITROAD_DATA_DIR) app.setPath('userData', path.join(dataDir, 'browser'));
 
@@ -206,6 +208,7 @@ else {
       return net.fetch(pathToFileURL(file).toString());
     });
     for (const d of ['rides', 'fit', 'routes', 'cards']) await fs.mkdir(path.join(dataDir, d), { recursive: true });
+    await addBuiltInRoutes(builtInRoutes, dataDir).catch((e) => console.error('Built-in routes:', e));
     if (app.isPackaged) app.setAsDefaultProtocolClient('summitroad');
     Menu.setApplicationMenu(process.platform === 'darwin' ? Menu.buildFromTemplate([{ role: 'appMenu' }, { role: 'editMenu' }]) : null);
     createWindow();

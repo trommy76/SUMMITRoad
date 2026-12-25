@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		0206B5B6E45AB82D0B957953 /* Postpone.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE19C3C715FAA3E9FE210E38 /* Postpone.swift */; };
 		0EE9C2731180182FC19F5DFB /* RouteViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1705F1596D8A528D1FBB0441 /* RouteViews.swift */; };
+		151673904990C83439ECA423 /* Routes in Resources */ = {isa = PBXBuildFile; fileRef = 234BB008DEAC59D09983C0CF /* Routes */; };
 		1707391F9951620345FB5286 /* FIT.swift in Sources */ = {isa = PBXBuildFile; fileRef = 684163291F671E56B48A62D3 /* FIT.swift */; };
 		23985AEE5946DDF72DF01233 /* AdhocWorkouts.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAC343051534CA5C93BAAB4A /* AdhocWorkouts.swift */; };
 		379A41C351BC89E4D0B0F7F6 /* Backgrounds in Resources */ = {isa = PBXBuildFile; fileRef = 5D3358CB5B0C7C63A43F873E /* Backgrounds */; };
@@ -44,6 +45,7 @@
 		16324B51ED511E59447DD690 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		1705F1596D8A528D1FBB0441 /* RouteViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteViews.swift; sourceTree = "<group>"; };
 		198AEEDDC610113CE7359674 /* Scoring.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scoring.swift; sourceTree = "<group>"; };
+		234BB008DEAC59D09983C0CF /* Routes */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Routes; path = Resources/Routes; sourceTree = SOURCE_ROOT; };
 		44A4FD00A347C4A033E78D18 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		56582B192332A5F258137D77 /* Sync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sync.swift; sourceTree = "<group>"; };
 		5D3358CB5B0C7C63A43F873E /* Backgrounds */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Backgrounds; path = Resources/Backgrounds; sourceTree = SOURCE_ROOT; };
@@ -83,6 +85,7 @@
 			isa = PBXGroup;
 			children = (
 				5D3358CB5B0C7C63A43F873E /* Backgrounds */,
+				234BB008DEAC59D09983C0CF /* Routes */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -209,6 +212,7 @@
 			files = (
 				C8903A80230A4AE2437DA1EB /* Assets.xcassets in Resources */,
 				379A41C351BC89E4D0B0F7F6 /* Backgrounds in Resources */,
+				151673904990C83439ECA423 /* Routes in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

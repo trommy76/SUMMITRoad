@@ -72,6 +72,7 @@ final class Store: ObservableObject {
                 .compactMap { try? decoder.decode(RideSummary.self, from: Data(contentsOf: $0)) }
                 .sorted { $0.date > $1.date }
         }
+        addBuiltInRoutes()
         reloadRoutes()
         hasPreviousPlan = FileManager.default.fileExists(atPath: dir.appendingPathComponent("plan.previous.json").path)
         loading = false
@@ -141,6 +142,25 @@ final class Store: ObservableObject {
     // MARK: Routes (GPX files kept in the app's data folder; copied to your own home server when connected)
 
     var routesDir: URL { dir.appendingPathComponent("routes", isDirectory: true) }
+
+    /// Copies the routes that ship with the app into the routes folder, once each, so a removed route stays removed.
+    private func addBuiltInRoutes() {
+        let fm = FileManager.default
+        guard let bundled = Bundle.main.resourceURL?.appendingPathComponent("Routes"),
+              let files = try? fm.contentsOfDirectory(at: bundled, includingPropertiesForKeys: nil) else { return }
+        var seeded: [String] = read("routes.seeded.json") ?? []
+        let existing = (try? fm.contentsOfDirectory(at: routesDir, includingPropertiesForKeys: nil)) ?? []
+        for url in files where url.pathExtension.lowercased() == "gpx" && !seeded.contains(url.lastPathComponent) {
+            guard let data = try? Data(contentsOf: url) else { continue }
+            let target = routesDir.appendingPathComponent(url.lastPathComponent)
+            // Don't add a second copy of a route the user already imported, under any name.
+            if !fm.fileExists(atPath: target.path), !existing.contains(where: { (try? Data(contentsOf: $0)) == data }) {
+                guard (try? data.write(to: target, options: .atomic)) != nil else { continue }
+            }
+            seeded.append(url.lastPathComponent)
+        }
+        write(seeded, "routes.seeded.json")
+    }
 
     func reloadRoutes() {
         let files = (try? FileManager.default.contentsOfDirectory(at: routesDir, includingPropertiesForKeys: nil)) ?? []

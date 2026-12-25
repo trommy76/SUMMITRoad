@@ -161,6 +161,8 @@ If something comes up, open the planned workout (from the calendar, or **Today**
 
 Ride any GPX route in **simulation mode**: instead of holding a power target (ERG), the trainer's resistance follows the road's gradient and you choose the effort.
 
+One route is included to start with: **Wallonia - Round from Cielle via La Roche-en-Ardenne**. You can remove it like any other route.
+
 1. **Workouts > Routes > Import GPX…** and give the route a name. The GPX needs elevation data (recorded rides exported from Strava or Garmin have it). The file is copied into the app's data folder on your Mac (`~/Library/Application Support/SummitTrainer/routes`). It is never sent to Strava or Garmin. If you have connected your own home server (Settings > Home Server), your routes sync with it, so a route added on the Mac, iPad or iPhone appears on the others and deleting one removes it everywhere.
 2. Open the route, then use the **Start/Finish sliders** to choose a section, or **Fit to 60 / 75 / 90 min** to pick a finish point for the time you have. The estimate comes from your power at the chosen effort (Easy 55%, Endurance 65%, Tempo 80%, Hard 95% of FTP), the gradient and your weight.
 3. Set **Rider + bike weight** (Settings > Athlete, default 80 kg). It is used to work out your speed and progress along the route from your power.

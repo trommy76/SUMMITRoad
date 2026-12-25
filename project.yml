@@ -22,6 +22,8 @@ targets:
       - path: ios/Assets.xcassets
       - path: Resources/Backgrounds
         type: folder
+      - path: Resources/Routes
+        type: folder
     postBuildScripts:
       - name: Set version from VERSION
         inputFiles:
