@@ -112,6 +112,16 @@ struct MainView: View {
                     content(t).tabItem { Label(t.rawValue, systemImage: t.icon) }.tag(t)
                 }
             }
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if sync.planConflict {
+                    Button { tab = .settings } label: {
+                        Label("Plan changed here and on the server: tap to choose", systemImage: "exclamationmark.triangle.fill")
+                            .font(.caption.bold()).foregroundColor(.white)
+                            .frame(maxWidth: .infinity).padding(.vertical, 8).background(Color.orange)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
         } else {
             split
         }

@@ -1,0 +1,65 @@
+{
+  "name": "summitroad",
+  "productName": "SummitRoad",
+  "version": "0.0.0",
+  "description": "SummitRoad indoor-cycling trainer for Windows",
+  "author": "SummitRoad",
+  "private": true,
+  "type": "module",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "dist": "node scripts/dist.js"
+  },
+  "build": {
+    "appId": "com.summitroad.app",
+    "productName": "SummitRoad",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../Resources/Backgrounds",
+        "to": "Backgrounds",
+        "filter": [
+          "*.jpg",
+          "*.png"
+        ]
+      }
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "protocols": [
+      {
+        "name": "SummitRoad",
+        "schemes": [
+          "summitroad"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "SummitRoad-Setup.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

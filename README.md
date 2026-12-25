@@ -109,6 +109,10 @@ The **Levels** tab scores you from 0 to 10 in six zones: Endurance, Tempo, Sweet
 
 After each ride the report shows an **Athlete Levels image**: your bars, what that ride added (in green), and the ride's power and heart rate along the bottom, over a darkened photo. The photo is picked from the ones in `Resources/Backgrounds`, the same one every time for a given ride. To use your own, put .jpg or .png files in `~/Library/Application Support/SummitTrainer/backgrounds/`; if that folder has any, they are used instead. Strava and Garmin can't take a picture on upload, so the image stays on your Mac (save or share it by hand).
 
+## Windows
+
+SummitRoad for Windows lives in [windows/](windows/). It is a separate Electron app with the same features, the same data format and the same home server sync. See [windows/README.md](windows/README.md) to install or build it.
+
 ## iPhone and iPad
 
 SummitRoad also builds as an iPad and iPhone app from the same code. It talks to the trainer over Bluetooth like the Mac app and keeps the screen awake while you ride. It has no in-app updater, no Strava link (use **Share .FIT** on a ride instead), and the iPhone layout is a tab bar with a vertical calendar. There is no App Store version: you build it yourself with Xcode, which is free.
